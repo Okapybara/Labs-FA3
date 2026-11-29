@@ -171,6 +171,7 @@ status validate_line(const char *line) {
             if (line[prev_idx] == '(') return ERR_INVALID;
             if (line[next_idx] == ')') return ERR_INVALID;
             if (line[next_idx] == ',') return ERR_INVALID;
+            if (is_valid_name(line[prev_idx]) && line[next_idx] == '(') return ERR_INVALID;
         }
     }
 
