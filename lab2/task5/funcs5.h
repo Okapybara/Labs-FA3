@@ -339,7 +339,7 @@ status flag_Zr(Output *buf, unsigned int num) {
 
 status flag_Cv(Output *buf, int num, int base) {
     if (buf == NULL) return ERR_NULL;
-    if (base < 2 || base > 36) return ERR_INVALID_BASE;
+    if (base < 2 || base > 36) base = 10;
 
     char temp[CAPACITY];
     status st = to_other_base((long long)num, temp, base, CAPACITY, 0);
@@ -350,7 +350,7 @@ status flag_Cv(Output *buf, int num, int base) {
 
 status flag_CV(Output *buf, int num, int base) {
     if (buf == NULL) return ERR_NULL;
-    if (base < 2 || base > 36) return ERR_INVALID_BASE;
+    if (base < 2 || base > 36) base = 10;
 
     char temp[CAPACITY];
     status st = to_other_base((long long)num, temp, base, CAPACITY, 1);
@@ -361,7 +361,7 @@ status flag_CV(Output *buf, int num, int base) {
 
 status flag_to(Output *buf, const char *str, int base) {
     if (buf == NULL || str == NULL) return ERR_NULL;
-    if (base < 2 || base > 36) return ERR_INVALID_BASE;
+    if (base < 2 || base > 36) base = 10;
     if (str[0] == '\0') return ERR_INVALID;
 
     unsigned long long result;
@@ -377,7 +377,7 @@ status flag_to(Output *buf, const char *str, int base) {
 
 status flag_TO(Output *buf, const char *str, int base) {
     if (buf == NULL || str == NULL) return ERR_NULL;
-    if (base < 2 || base > 36) return ERR_INVALID_BASE;
+    if (base < 2 || base > 36) base = 10;
     if (str[0] == '\0') return ERR_INVALID;
 
     unsigned long long result;
